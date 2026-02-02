@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {# Titre de la page : nom de la catégorie + nom du site #}
+    {{ categorie.nom }}
+    - TechStore
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        {# Bouton de retour vers la liste des catégories #}
+        <a href="{{ path('app_store_categories') }}" class="btn btn-secondary mb-4">← Retour aux catégories</a>
+
+        {# Titre principal affichant le nom de la catégorie #}
+        <h1 class="mb-4">📦 Rayon :
+            {{ categorie.nom }}</h1>
+
+        <div class="row">
+            {# Boucle sur tous les produits de la catégorie #}
+            {% for produit in categorie.produits %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            {# Nom du produit #}
+                            <h5 class="card-title">{{ produit.nom }}</h5>
+
+                            {# Description tronquée à 80 caractères #}
+                            <p class="card-text text-muted">{{ produit.description|slice(0, 80) }}...</p>
+
+                            {# Prix du produit #}
+                            <p class="card-text">
+                                <strong class="text-success fs-5">{{ produit.prix }}
+                                    €</strong>
+                            </p>
+
+                            {# Affichage de la note moyenne si des avis existent #}
+                            <div class="badge-group">
+                                {% if produit.avis|length > 0 %}
+                                    {# Calcul de la somme des notes #}
+                                    {% set totalNote = 0 %}
+                                    {% for avis in produit.avis %}
+                                        {% set totalNote = totalNote + avis.note %}
+                                    {% endfor %}
+                                    {# Affichage de la moyenne arrondie à 1 décimale #}
+                                    <span class="badge bg-warning text-dark">
+                                        ⭐
+                                        {{ (totalNote / produit.avis|length)|round(1) }}/5
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            {# Lien vers la page de détail du produit #}
+                            <a href="{{ path('app_store_detail', {id: produit.id}) }}" class="btn btn-primary btn-sm w-100">
+                                Voir le détail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                {# Message affiché si aucun produit dans la catégorie #}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <strong>Aucun produit</strong>
+                        dans cette catégorie pour le moment.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

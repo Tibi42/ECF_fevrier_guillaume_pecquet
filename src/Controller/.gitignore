@@ -1,0 +1,4 @@
+# ajouter le fichier StoreController.solution.php à gitignore
+###> ECF Solution pour le formateur ###
+/src/Controller/StoreController.solution.php
+###< ECF Solution pour le formateur ###

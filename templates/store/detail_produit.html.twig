@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ produit.nom }}
+	- TechStore
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<a href="{{ path('app_store_produits', {id: produit.categorie.id}) }}" class="btn btn-secondary mb-4">← Retour à la catégorie</a>
+
+		<div class="row">
+			<div class="col-lg-8">
+				<h1 class="mb-3">{{ produit.nom }}</h1>
+
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Description</h5>
+						<p class="card-text">{{ produit.description }}</p>
+					</div>
+				</div>
+
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="card-title">Avis clients</h5>
+
+						{% if produit.avis|length > 0 %}
+							{% set totalNote = 0 %}
+							{% for avis in produit.avis %}
+								{% set totalNote = totalNote + avis.note %}
+							{% endfor %}
+							<div class="mb-3">
+								<strong>Note moyenne :</strong>
+								<span class="badge bg-warning text-dark fs-6">
+									⭐
+									{{ (totalNote / produit.avis|length)|round(1) }}/5
+								</span>
+							</div>
+
+							{% for avis in produit.avis %}
+								<div class="border-bottom pb-3 mb-3">
+									<div class="d-flex justify-content-between align-items-start">
+										<div>
+											<strong>{{ avis.auteur }}</strong>
+											<span class="badge bg-info">{{ avis.note }}/5</span>
+										</div>
+									</div>
+									<p class="mt-2 mb-0">{{ avis.commentaire }}</p>
+								</div>
+							{% endfor %}
+						{% else %}
+							<p class="text-muted">
+								<em>Aucun avis pour ce produit pour le moment. Soyez le premier à l'évaluer !</em>
+							</p>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+
+			<div class="col-lg-4">
+				<div class="card sticky-top" style="top: 20px;">
+					<div class="card-body">
+						<h5 class="card-title">Informations</h5>
+
+						<div class="mb-3">
+							<small class="text-muted">Catégorie</small>
+							<p class="mb-0">
+								<a href="{{ path('app_store_produits', {id: produit.categorie.id}) }}">
+									{{ produit.categorie.nom }}
+								</a>
+							</p>
+						</div>
+
+						<hr>
+
+						<div class="mb-3">
+							<small class="text-muted">Prix</small>
+							<h4 class="text-success mb-0">{{ produit.prix }}
+								€</h4>
+						</div>
+
+						<button class="btn btn-success w-100 mb-2">🛒 Ajouter au panier</button>
+						<button class="btn btn-outline-secondary w-100">❤️ Ajouter aux favoris</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
