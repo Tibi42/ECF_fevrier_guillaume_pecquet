@@ -5,6 +5,8 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\CategorieRepository;
+use App\Repository\ProduitRepository;
 
 /**
  * TechStore - Controller à compléter
@@ -32,13 +34,16 @@ class StoreController extends AbstractController
      * - Passer les catégories à la vue avec la clé 'categories'
      */
     #[Route('', name: 'categories')]
-    public function categories(): Response
+    public function categories(CategorieRepository $categorieRepository): Response
     {
         // TODO: Injecter CategorieRepository et récupérer les catégories
-
-        return $this->render('store/categories.html.twig', [
-            // TODO: Passer les catégories à la vue avec la clé 'categories'
-        ]);
+        {
+            // On utilise le repository injecté en paramètre pour récupérer toutes les catégories
+            $categories = $categorieRepository->findAll();
+            return $this->render('store/categories.html.twig', [
+                'categories' => $categories,
+            ]);
+        }
     }
 
     /**
@@ -54,14 +59,18 @@ class StoreController extends AbstractController
      * - Passer la catégorie à la vue avec la clé 'categorie'
      */
     #[Route('/categorie/{id}', name: 'produits')]
-    public function produitsByCategorie(int $id): Response
+    public function produitsByCategorie(int $id, CategorieRepository $categorieReposity): Response
     {
-        // TODO: Récupérer la catégorie par son ID
-
-        // TODO: Gérer le cas où la catégorie n'existe pas (404)
-
+        // On utilise le repository injecté en paramètre pour récupérer la catégorie par son ID avec find($id)
+        
+        // Si la catégorie n'existe pas, on lance une erreur 404
+        $categorie = $categorieReposity->find($id);
+        if (!$categorie) {
+            throw $this->createNotFoundException('La catégorie n\'existe pas');
+        }
         return $this->render('store/produits_par_categorie.html.twig', [
             // TODO: Passer la catégorie à la vue avec la clé 'categorie'
+            'categorie' => $categorie,
         ]);
     }
 
@@ -78,14 +87,18 @@ class StoreController extends AbstractController
      * - Passer le produit à la vue avec la clé 'produit'
      */
     #[Route('/produit/{id}', name: 'detail')]
-    public function detail(int $id): Response
+    public function detail(int $id, ProduitRepository $produitRepository): Response
     {
         // TODO: Récupérer le produit par son ID
-
+        
         // TODO: Gérer le cas où le produit n'existe pas (404)
-
+        $produit = $produitRepository->findProduitById($id);
+        if (!$produit) {
+            throw $this->createNotFoundException('Le produit n\'existe pas');
+        }
         return $this->render('store/detail_produit.html.twig', [
             // TODO: Passer le produit à la vue avec la clé 'produit'
+            'produit' => $produit,
         ]);
     }
 }
