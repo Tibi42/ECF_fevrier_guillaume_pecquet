@@ -2,12 +2,21 @@
 
 namespace App\Controller;
 
-use App\Repository\CategorieRepository;
-use App\Repository\ProduitRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
+/**
+ * TechStore - Controller à compléter
+ * 
+ * Votre mission : Rendre ce site dynamique en complétant les 3 méthodes ci-dessous.
+ * 
+ * Rappels :
+ * - Utilisez l'injection de dépendance pour les Repositories
+ * - La méthode findAll() retourne tous les éléments
+ * - La méthode find($id) retourne un élément par son ID (ou null)
+ * - $this->createNotFoundException() génère une erreur 404
+ */
 #[Route('/store', name: 'app_store_')]
 class StoreController extends AbstractController
 {
@@ -18,42 +27,41 @@ class StoreController extends AbstractController
      * Nom de la route : app_store_categories
      * 
      * TODO: 
-     * - Injecter le CategorieRepository en paramètre
-     * - Récupérer TOUTES les catégories
-     * - Passer les catégories à la vue 'store/categories.html.twig'
-     * - La variable doit s'appeler 'categories'
+     * - Injecter le CategorieRepository en paramètre de la méthode
+     * - Récupérer TOUTES les catégories avec findAll()
+     * - Passer les catégories à la vue avec la clé 'categories'
      */
     #[Route('', name: 'categories')]
     public function categories(): Response
     {
-        // À compléter par les stagiaires
+        // TODO: Injecter CategorieRepository et récupérer les catégories
 
         return $this->render('store/categories.html.twig', [
-            // Envoyer la variable au template
+            // TODO: Passer les catégories à la vue avec la clé 'categories'
         ]);
     }
 
     /**
-     * Consigne 2 : La liste des produits (Filtré par catégorie)
+     * Consigne 2 : La liste des produits d'une catégorie
      * 
      * Route : /store/categorie/{id}
      * Nom de la route : app_store_produits
      * 
      * TODO:
-     * - Récupérer la catégorie grâce à son ID
-     * - Gérer le cas où la catégorie n'existe pas (erreur 404)
-     * - Passer la catégorie à la vue 'store/produits_par_categorie.html.twig'
-     * - La variable doit s'appeler 'categorie'
-     * 
-     * Astuce: Vous pouvez utiliser le Repository 
+     * - Injecter le CategorieRepository en paramètre
+     * - Récupérer la catégorie grâce à son ID avec find($id)
+     * - Si la catégorie n'existe pas, lancer une erreur 404
+     * - Passer la catégorie à la vue avec la clé 'categorie'
      */
     #[Route('/categorie/{id}', name: 'produits')]
     public function produitsByCategorie(int $id): Response
     {
-        // À compléter par les stagiaires
+        // TODO: Récupérer la catégorie par son ID
+
+        // TODO: Gérer le cas où la catégorie n'existe pas (404)
 
         return $this->render('store/produits_par_categorie.html.twig', [
-            // Envoyer la variable au template
+            // TODO: Passer la catégorie à la vue avec la clé 'categorie'
         ]);
     }
 
@@ -64,18 +72,20 @@ class StoreController extends AbstractController
      * Nom de la route : app_store_detail
      * 
      * TODO:
-     * - Récupérer le produit grâce à son ID
-     * - Gérer le cas où le produit n'existe pas (erreur 404)
-     * - Passer le produit à la vue 'store/detail_produit.html.twig'
-     * - La variable doit s'appeler 'produit'
+     * - Injecter le ProduitRepository en paramètre
+     * - Récupérer le produit grâce à son ID avec find($id)
+     * - Si le produit n'existe pas, lancer une erreur 404
+     * - Passer le produit à la vue avec la clé 'produit'
      */
     #[Route('/produit/{id}', name: 'detail')]
     public function detail(int $id): Response
     {
-        // À compléter par les stagiaires
+        // TODO: Récupérer le produit par son ID
+
+        // TODO: Gérer le cas où le produit n'existe pas (404)
 
         return $this->render('store/detail_produit.html.twig', [
-            // Envoyer la variable au template
+            // TODO: Passer le produit à la vue avec la clé 'produit'
         ]);
     }
 }
